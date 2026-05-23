@@ -179,18 +179,3 @@ Si usas este proyecto o partes sustanciales de su codigo como base para otro por
 
 La reutilizacion comercial o redistribucion de partes sustanciales del proyecto sin permiso esta prohibida.
 
-1. Identidad base
-   -> nombre, correo, redes, SEO, idioma ES/EN
-
-2. Contenido real
-   -> proyectos, screenshots, textos, CTAs
-
-3. Estilo propio
-   -> colores, tipografía, copywriting, tono visual
-
-4. 3D distintivo
-   -> modelo/texturas/shaders que representen tu marca
-
-5. Limpieza técnica
-   -> accesibilidad, h1 duplicados, bundle, legales
-
