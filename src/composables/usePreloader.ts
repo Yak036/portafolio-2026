@@ -1,26 +1,16 @@
 import { ref, watch, onMounted } from "vue";
-import { resources } from "../utils/resources";
 import gsap from "gsap";
 
 export const preloaderVisible = ref(true);
 
 export const usePreloader = () => {
   const progress = ref(0);
-  const resourcesProgress = ref(0);
 
   onMounted(() => {
-    resources.on("progress", (newProgress) => {
-      resourcesProgress.value = newProgress;
-    });
+    // The old portfolio preloaded 3D assets here. The current hero is CSS/Vue based,
+    // so a short entrance keeps the animation polished without blocking on unused GLB files.
+    gsap.to(progress, { value: 1, duration: 0.65, ease: "power2.out" });
   });
-
-  watch(
-    resourcesProgress,
-    (newProgress) => {
-      progress.value = 0.25 + newProgress * 0.75;
-    },
-    { immediate: true },
-  );
 
   watch(
     progress,

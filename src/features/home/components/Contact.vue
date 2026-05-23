@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from "vue";
-import { transitions } from "../../../animations";
+import { contact as contactTransition } from "../../../animations/transitions/contact";
 import { t } from "../../../i18n/utils/translate";
 import Social from "../../../components/Social.vue";
 
@@ -8,12 +8,12 @@ const contactElement = ref<HTMLElement | null>(null);
 
 onMounted(() => {
   if (contactElement.value) {
-    transitions.contact.setup(contactElement.value);
+    contactTransition.setup(contactElement.value);
   }
 });
 
 onUnmounted(() => {
-  transitions.contact.destroy();
+  contactTransition.destroy();
 });
 </script>
 

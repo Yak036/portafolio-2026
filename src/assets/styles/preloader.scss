@@ -12,12 +12,33 @@
   transition: opacity 0.3s ease-in-out;
   opacity: 1;
 
-  &-svg {
+  &-svg,
+  &-logo {
     width: 120px;
     height: 120px;
     transition:
       transform 0.2s var(--ease-power2-in),
       opacity 0.2s var(--ease-power2-in);
+  }
+
+  &-logo {
+    position: relative;
+    mask: url("/meta/logo-rv.svg") center / contain no-repeat;
+
+    &-base,
+    &-fill {
+      position: absolute;
+      inset: 0;
+      background: var(--color-text-400);
+    }
+
+    &-base {
+      opacity: 0.3;
+    }
+
+    &-fill {
+      transform-origin: bottom center;
+    }
   }
 
   &-rect {
@@ -37,7 +58,8 @@
       pointer-events: none !important;
     }
 
-    svg {
+    svg,
+    .preloader-logo {
       transform: scale(0.4);
       opacity: 0;
     }

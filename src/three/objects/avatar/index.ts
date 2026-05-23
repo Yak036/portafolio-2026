@@ -1,5 +1,5 @@
 import { resources } from "../../../utils/resources";
-import { Mesh, Vector3, Euler, Group, ShaderMaterial, LinearSRGBColorSpace } from "three";
+import { Color, Mesh, Vector3, Euler, Group, ShaderMaterial, LinearSRGBColorSpace } from "three";
 import { scene } from "../../core/scene";
 import { animations } from "./animations";
 import { sceneWeights, sceneWeightsInOut } from "../../../animations/scenes";
@@ -27,6 +27,17 @@ const transform = new Group();
 const uniforms = { uProgress: { value: 0 }, uAmbientStrength: { value: 0 } };
 const contactPosition = new Vector3(0, -13, 0);
 const contactRotation = new Euler(0, -Math.PI, 0);
+const avatarTints = {
+  black: { color: new Color("#07090f"), strength: 0.82 },
+  gray: { color: new Color("#161b22"), strength: 0.58 },
+  skin: { color: new Color("#f0b59f"), strength: 0.68 },
+  white: { color: new Color("#f5b700"), strength: 0.48 },
+  head: { color: new Color("#070707"), strength: 0.78 },
+} as const;
+
+const getTint = (name: string) => {
+  return avatarTints[name as keyof typeof avatarTints] ?? { color: new Color("#ffffff"), strength: 0 };
+};
 
 const init = () => {
   setupMesh();
@@ -38,6 +49,8 @@ const init = () => {
 
 const getMaterial = (name: string): Material | null => {
   if (name === "face") return face.getMaterial();
+  const tint = getTint(name);
+
   if (name === "head") {
     const texture = resources.items["head-texture"];
     texture.flipY = false;
@@ -49,6 +62,8 @@ const getMaterial = (name: string): Material | null => {
       transparent: true,
       uniforms: {
         uHeadTexture: { value: texture },
+        uTint: { value: tint.color },
+        uTintStrength: { value: tint.strength },
         ...uniforms,
       },
     });
@@ -64,6 +79,8 @@ const getMaterial = (name: string): Material | null => {
     transparent: true,
     uniforms: {
       uMatcap: { value: tex },
+      uTint: { value: tint.color },
+      uTintStrength: { value: tint.strength },
       ...uniforms,
     },
   });

@@ -1,11 +1,17 @@
 <template>
-  <svg class="logo-svg" viewBox="0 0 56 61" xmlns="http://www.w3.org/2000/svg" height="60" width="56">
-    <use href="#logo-path" />
-  </svg>
+  <span class="logo-svg" aria-hidden="true"></span>
 </template>
 
 <style scoped lang="scss">
 .logo-svg {
-  fill: var(--icon-color);
+  display: block;
+  width: 42px;
+  aspect-ratio: 1;
+  background: var(--icon-color);
+  mask: url("/meta/logo-rv.svg") center / contain no-repeat;
+
+  @include mixins.mq("md") {
+    width: 48px;
+  }
 }
 </style>
